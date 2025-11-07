@@ -1,0 +1,49 @@
+{
+  "sources": [
+    {
+      "id": "source_1",
+      "title": "The Impact of Climate Change on Global Agriculture",
+      "url": "https://example.com/climate-agriculture",
+      "content": "Climate change poses significant challenges to agricultural productivity worldwide. Rising temperatures, altered precipitation patterns, and increased frequency of extreme weather events directly impact crop yields and food security. Farmers must adapt their practices to these changing conditions.",
+      "similarity_threshold": 0.6
+    },
+    {
+      "id": "source_2",
+      "title": "Digital Marketing Strategies for Small Businesses",
+      "url": "https://example.com/digital-marketing",
+      "content": "Social media marketing has become an essential tool for small businesses to reach their target audience. By creating engaging content and maintaining consistent online presence, businesses can build brand awareness and customer loyalty without substantial marketing budgets.",
+      "similarity_threshold": 0.6
+    },
+    {
+      "id": "source_3",
+      "title": "The Evolution of Artificial Intelligence",
+      "url": "https://example.com/ai-evolution",
+      "content": "Artificial intelligence has evolved from simple rule-based systems to sophisticated machine learning models. Modern AI systems can process vast amounts of data, recognize patterns, and make predictions with remarkable accuracy. This technology is transforming industries from healthcare to finance.",
+      "similarity_threshold": 0.6
+    },
+    {
+      "id": "source_4",
+      "title": "Benefits of Remote Work for Organizations",
+      "url": "https://example.com/remote-work",
+      "content": "Remote work offers numerous advantages for both employees and organizations. Companies benefit from reduced overhead costs, access to global talent pools, and increased employee satisfaction. However, effective communication and collaboration tools are essential for success.",
+      "similarity_threshold": 0.6
+    },
+    {
+      "id": "source_5",
+      "title": "Sustainable Energy Solutions",
+      "url": "https://example.com/sustainable-energy",
+      "content": "Renewable energy sources such as solar and wind power are becoming increasingly cost-effective alternatives to fossil fuels. Investment in sustainable energy infrastructure not only reduces carbon emissions but also creates new economic opportunities and jobs in green technology sectors.",
+      "similarity_threshold": 0.6
+    }
+  ],
+  "commonPhrases": [
+    "in today's digital age",
+    "it goes without saying",
+    "at the end of the day",
+    "in conclusion",
+    "to sum up",
+    "on the other hand",
+    "from my point of view",
+    "as a matter of fact"
+  ]
+}

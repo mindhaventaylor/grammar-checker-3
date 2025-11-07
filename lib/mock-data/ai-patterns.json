@@ -1,0 +1,44 @@
+{
+  "patterns": [
+    {
+      "id": "formal_structure",
+      "keywords": ["furthermore", "moreover", "in conclusion", "therefore", "consequently", "nevertheless"],
+      "weight": 0.15
+    },
+    {
+      "id": "repetitive_phrases",
+      "keywords": ["it is important to note", "it should be noted", "as previously mentioned", "in other words"],
+      "weight": 0.2
+    },
+    {
+      "id": "perfect_grammar",
+      "indicators": ["no_contractions", "consistent_tense", "formal_punctuation"],
+      "weight": 0.15
+    },
+    {
+      "id": "balanced_sentences",
+      "indicators": ["uniform_length", "similar_complexity"],
+      "weight": 0.1
+    },
+    {
+      "id": "technical_patterns",
+      "keywords": ["utilize", "implement", "facilitate", "optimize", "leverage"],
+      "weight": 0.15
+    },
+    {
+      "id": "structured_lists",
+      "indicators": ["numbered_points", "bullet_consistency"],
+      "weight": 0.1
+    },
+    {
+      "id": "passive_voice",
+      "keywords": ["is being", "was being", "has been", "will be"],
+      "weight": 0.15
+    }
+  ],
+  "thresholds": {
+    "high": 0.7,
+    "medium": 0.4,
+    "low": 0.2
+  }
+}

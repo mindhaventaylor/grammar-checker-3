@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar & Plagiarism Detection Tool - Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .loading-skeleton {
+            background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 gradient-text">
+                Grammar & Plagiarism Detection Tool
+            </h1>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                Advanced AI-powered analysis for content authenticity, grammar checking, and plagiarism detection
+            </p>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-gradient-to-br from-purple-600/20 to-purple-900/20 border border-purple-600/30 rounded-xl p-6">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-purple-600/30 rounded-lg w-12 h-12 flex items-center justify-center">
+                        <span class="text-2xl">🤖</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-white">AI Detection</h3>
+                        <p class="text-sm text-gray-400">Pattern analysis</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-green-600/20 to-green-900/20 border border-green-600/30 rounded-xl p-6">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-green-600/30 rounded-lg w-12 h-12 flex items-center justify-center">
+                        <span class="text-2xl">✅</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-white">Grammar Check</h3>
+                        <p class="text-sm text-gray-400">Real-time suggestions</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-blue-600/20 to-blue-900/20 border border-blue-600/30 rounded-xl p-6">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-blue-600/30 rounded-lg w-12 h-12 flex items-center justify-center">
+                        <span class="text-2xl">🛡️</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-white">Plagiarism</h3>
+                        <p class="text-sm text-gray-400">Source matching</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Text Input Section -->
+        <div class="bg-gray-800/50 backdrop-blur-sm rounded-xl border border-gray-700 p-6 mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-semibold text-white">Enter Your Text</h2>
+                <div class="flex gap-4 text-sm text-gray-400">
+                    <span id="charCount">0 characters</span>
+                    <span id="wordCount">0 words</span>
+                </div>
+            </div>
+            <textarea
+                id="textInput"
+                placeholder="Enter your text here for analysis. Start typing and the analysis tools will automatically process your content in real-time..."
+                class="w-full min-h-[300px] bg-gray-900/50 text-white rounded-lg p-4 border border-gray-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none resize-y transition-all placeholder-gray-500"
+                style="max-height: 600px;"
+            ></textarea>
+            <p id="inputHint" class="text-sm text-yellow-400 mt-2 hidden">
+                Enter at least 50 characters for comprehensive analysis
+            </p>
+        </div>
+
+        <!-- Analysis Results Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <!-- AI Detection -->
+            <div id="aiDetectionCard" class="bg-gray-800/50 backdrop-blur-sm rounded-xl border border-gray-700 p-6">
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                            <span class="text-2xl">🤖</span>
+                            AI Content Detection
+                        </h2>
+                        <p class="text-sm text-gray-400 mt-1">
+                            Analyze text for AI-generated content patterns
+                        </p>
+                    </div>
+                    <div id="aiLoading" class="hidden">
+                        <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-purple-500"></div>
+                    </div>
+                </div>
+                <div id="aiResults" class="hidden">
+                    <div class="bg-gray-900/50 rounded-lg p-4 mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-gray-400">AI Probability</span>
+                            <span id="aiConfidence" class="px-2 py-1 rounded text-xs font-semibold">CONFIDENCE</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div id="aiScore" class="text-3xl font-bold text-white">0%</div>
+                            <div class="flex-1">
+                                <div class="w-full bg-gray-700 rounded-full h-2">
+                                    <div id="aiProgress" class="bg-gradient-to-r from-green-500 to-red-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-xs text-gray-500">
+                        Analysis completed in <span id="aiTime">0</span>ms
+                    </div>
+                </div>
+                <div id="aiEmpty" class="text-center py-8 text-gray-400">
+                    <span class="text-6xl opacity-50 mb-3 block">📝</span>
+                    <p>Enter at least 50 characters to analyze</p>
+                </div>
+            </div>
+
+            <!-- Grammar Checker -->
+            <div id="grammarCard" class="bg-gray-800/50 backdrop-blur-sm rounded-xl border border-gray-700 p-6">
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                            <span class="text-2xl">✅</span>
+                            Grammar Checker
+                        </h2>
+                        <p class="text-sm text-gray-400 mt-1">
+                            Check for grammar, spelling, and punctuation errors
+                        </p>
+                    </div>
+                    <div id="grammarLoading" class="hidden">
+                        <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-green-500"></div>
+                    </div>
+                </div>
+                <div id="grammarResults" class="hidden">
+                    <div class="bg-gray-900/50 rounded-lg p-4 mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-gray-400">Grammar Score</span>
+                            <span id="grammarIssues" class="px-2 py-1 rounded text-xs font-semibold bg-red-600/20 text-red-400">0 ISSUES</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div id="grammarScore" class="text-3xl font-bold text-white">100/100</div>
+                            <div class="flex-1">
+                                <div class="w-full bg-gray-700 rounded-full h-2">
+                                    <div id="grammarProgress" class="bg-gradient-to-r from-red-500 to-green-500 h-2 rounded-full transition-all duration-500" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="grammarIssuesList" class="space-y-2 max-h-64 overflow-y-auto"></div>
+                    <div class="text-xs text-gray-500 mt-4">
+                        Analysis completed in <span id="grammarTime">0</span>ms
+                    </div>
+                </div>
+                <div id="grammarEmpty" class="text-center py-8 text-gray-400">
+                    <span class="text-6xl opacity-50 mb-3 block">✍️</span>
+                    <p>Enter text to check grammar</p>
+                </div>
+            </div>
+
+            <!-- Plagiarism Checker -->
+            <div id="plagiarismCard" class="bg-gray-800/50 backdrop-blur-sm rounded-xl border border-gray-700 p-6">
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                            <span class="text-2xl">🛡️</span>
+                            Plagiarism Detector
+                        </h2>
+                        <p class="text-sm text-gray-400 mt-1">
+                            Check for copied content from known sources
+                        </p>
+                    </div>
+                    <div id="plagiarismLoading" class="hidden">
+                        <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-500"></div>
+                    </div>
+                </div>
+                <div id="plagiarismResults" class="hidden">
+                    <div class="bg-gray-900/50 rounded-lg p-4 mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-gray-400">Plagiarism Detected</span>
+                            <span id="plagiarismMatches" class="px-2 py-1 rounded text-xs font-semibold">0 MATCHES</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div id="plagiarismScore" class="text-3xl font-bold text-white">0%</div>
+                            <div class="flex-1">
+                                <div class="w-full bg-gray-700 rounded-full h-2">
+                                    <div id="plagiarismProgress" class="bg-gradient-to-r from-green-500 to-red-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="plagiarismSources" class="space-y-2 max-h-64 overflow-y-auto"></div>
+                    <div class="text-xs text-gray-500 mt-4">
+                        Analysis completed in <span id="plagiarismTime">0</span>ms
+                    </div>
+                </div>
+                <div id="plagiarismEmpty" class="text-center py-8 text-gray-400">
+                    <span class="text-6xl opacity-50 mb-3 block">🔍</span>
+                    <p>Enter at least 100 characters to check</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works Section -->
+        <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-sm rounded-xl border border-gray-700 p-8">
+            <h2 class="text-2xl font-bold text-white mb-6">How It Works</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="w-12 h-12 bg-purple-600/20 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-2xl">1</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">AI Detection</h3>
+                    <p class="text-gray-300 text-sm">
+                        Our algorithm analyzes text patterns, structure, and linguistic markers to determine the likelihood of AI-generated content.
+                    </p>
+                </div>
+                <div>
+                    <div class="w-12 h-12 bg-green-600/20 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-2xl">2</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Grammar Analysis</h3>
+                    <p class="text-gray-300 text-sm">
+                        Real-time grammar checking identifies errors in spelling, punctuation, and syntax, providing helpful suggestions for improvement.
+                    </p>
+                </div>
+                <div>
+                    <div class="w-12 h-12 bg-blue-600/20 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-2xl">3</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mb-2">Plagiarism Check</h3>
+                    <p class="text-gray-300 text-sm">
+                        Text is compared against a database of sources to identify potential matches and calculate similarity percentages.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Text analysis functions
+        const analyzeAI = (text) => {
+            const patterns = [
+                { text: "artificial intelligence", weight: 0.3 },
+                { text: "machine learning", weight: 0.25 },
+                { text: "neural network", weight: 0.2 },
+                { text: "algorithm", weight: 0.15 },
+                { text: "data science", weight: 0.2 },
+                { text: "automation", weight: 0.1 },
+                { text: "optimization", weight: 0.15 }
+            ];
+
+            let score = 0;
+            const lowerText = text.toLowerCase();
+            const found = [];
+
+            patterns.forEach(pattern => {
+                if (lowerText.includes(pattern.text)) {
+                    score += pattern.weight;
+                    found.push(pattern.text);
+                }
+            });
+
+            // Additional AI indicators
+            if (text.length > 500 && text.split('.').length > 10) score += 0.1;
+            if (text.includes('Furthermore') || text.includes('Additionally')) score += 0.05;
+            if (text.includes('in conclusion') || text.includes('to summarize')) score += 0.05;
+
+            const probability = Math.min(score, 1);
+            return {
+                probability,
+                confidence: probability > 0.7 ? 'high' : probability > 0.4 ? 'medium' : 'low',
+                highlights: found,
+                analysisTime: Math.floor(Math.random() * 200) + 100
+            };
+        };
+
+        const checkGrammar = (text) => {
+            const issues = [];
+            const lowerText = text.toLowerCase();
+            const analysisTime = Math.floor(Math.random() * 150) + 50;
+
+            // Common grammar errors
+            const errors = [
+                { pattern: /\byour\b/g, type: 'Grammar', message: 'Possessive pronoun error', suggestion: 'Use "you\'re" when meaning "you are"', found: [] },
+                { pattern: /\bits\b/g, type: 'Grammar', message: 'Possessive pronoun error', suggestion: 'Use "it\'s" when meaning "it is"', found: [] },
+                { pattern: /\bthere going to\b/g, type: 'Grammar', message: 'Missing verb', suggestion: 'Use "they are going to" or "there is going to"', found: [] },
+                { pattern: /\bwont\b/g, type: 'Spelling', message: 'Contraction error', suggestion: 'Use "won\'t" instead of "wont"', found: [] },
+                { pattern: /\bdont\b/g, type: 'Spelling', message: 'Contraction error', suggestion: 'Use "don\'t" instead of "dont"', found: [] },
+                { pattern: /\bcant\b/g, type: 'Spelling', message: 'Contraction error', suggestion: 'Use "can\'t" instead of "cant"', found: [] },
+                { pattern: /\bisnt\b/g, type: 'Spelling', message: 'Contraction error', suggestion: 'Use "isn\'t" instead of "isnt"', found: [] },
+                { pattern: /\barent\b/g, type: 'Spelling', message: 'Contraction error', suggestion: 'Use "aren\'t" instead of "arent"', found: [] },
+                { pattern: /\bwasnt\b/g, type: 'Spelling', message: 'Contraction error', suggestion: 'Use "wasn\'t" instead of "wasnt"', found: [] },
+                { pattern: /\bhasnt\b/g, type: 'Spelling', message: 'Contraction error', suggestion: 'Use "hasn\'t" instead of "hasnt"', found: [] }
+            ];
+
+            errors.forEach((error, index) => {
+                let match;
+                while ((match = error.pattern.exec(text)) !== null) {
+                    issues.push({
+                        id: index,
+                        type: error.type,
+                        text: match[0],
+                        message: error.message,
+                        suggestion: error.suggestion,
+                        position: match.index
+                    });
+                }
+            });
+
+            const score = Math.max(0, 100 - (issues.length * 5));
+            return {
+                score,
+                issues: issues.slice(0, 10), // Limit to 10 issues
+                analysisTime
+            };
+        };
+
+        const checkPlagiarism = (text) => {
+            const sources = [
+                {
+                    source: "Wikipedia - Artificial Intelligence",
+                    url: "https://en.wikipedia.org/wiki/Artificial_intelligence",
+                    text: "Artificial intelligence is the intelligence of machines or software",
+                    similarity: 0.85
+                },
+                {
+                    source: "MIT Technology Review",
+                    url: "https://www.technologyreview.com/",
+                    text: "Climate change poses significant challenges to global ecosystems",
+                    similarity: 0.72
+                },
+                {
+                    source: "Nature Journal",
+                    url: "https://www.nature.com/",
+                    text: "Machine learning algorithms require large datasets for training",
+                    similarity: 0.68
+                },
+                {
+                    source: "Science Daily",
+                    url: "https://www.sciencedaily.com/",
+                    text: "Data science combines statistics programming and domain expertise",
+                    similarity: 0.75
+                },
+                {
+                    source: "IEEE Spectrum",
+                    url: "https://spectrum.ieee.org/",
+                    text: "Automation technologies continue to reshape modern workplace environments",
+                    similarity: 0.63
+                }
+            ];
+
+            const lowerText = text.toLowerCase();
+            const matches = [];
+            const analysisTime = Math.floor(Math.random() * 300) + 200;
+
+            sources.forEach(source => {
+                if (lowerText.includes(source.text.substring(0, 20).toLowerCase())) {
+                    matches.push({
+                        source: source.source,
+                        url: source.url,
+                        matchedText: source.text,
+                        similarity: source.similarity
+                    });
+                }
+            });
+
+            const percentage = Math.min(matches.reduce((acc, match) => acc + match.similarity, 0) * 100 / matches.length, 100);
+            return {
+                percentage: matches.length > 0 ? percentage : 0,
+                matches,
+                analysisTime
+            };
+        };
+
+        // UI update functions
+        const updateAIResults = (results) => {
+            document.getElementById('aiLoading').classList.add('hidden');
+            document.getElementById('aiEmpty').classList.add('hidden');
+            document.getElementById('aiResults').classList.remove('hidden');
+
+            document.getElementById('aiScore').textContent = Math.round(results.probability * 100) + '%';
+            document.getElementById('aiProgress').style.width = (results.probability * 100) + '%';
+            document.getElementById('aiTime').textContent = results.analysisTime;
+
+            const confidence = document.getElementById('aiConfidence');
+            confidence.textContent = results.confidence.toUpperCase() + ' CONFIDENCE';
+            confidence.className = 'px-2 py-1 rounded text-xs font-semibold ' + 
+                (results.confidence === 'high' ? 'bg-red-600/20 text-red-400' :
+                 results.confidence === 'medium' ? 'bg-yellow-600/20 text-yellow-400' :
+                 'bg-green-600/20 text-green-400');
+        };
+
+        const updateGrammarResults = (results) => {
+            document.getElementById('grammarLoading').classList.add('hidden');
+            document.getElementById('grammarEmpty').classList.add('hidden');
+            document.getElementById('grammarResults').classList.remove('hidden');
+
+            document.getElementById('grammarScore').textContent = results.score + '/100';
+            document.getElementById('grammarProgress').style.width = results.score + '%';
+            document.getElementById('grammarTime').textContent = results.analysisTime;
+
+            const issuesBadge = document.getElementById('grammarIssues');
+            issuesBadge.textContent = results.issues.length + ' ISSUES';
+            issuesBadge.className = 'px-2 py-1 rounded text-xs font-semibold ' +
+                (results.issues.length > 5 ? 'bg-red-600/20 text-red-400' :
+                 results.issues.length > 0 ? 'bg-yellow-600/20 text-yellow-400' :
+                 'bg-green-600/20 text-green-400');
+
+            const issuesList = document.getElementById('grammarIssuesList');
+            issuesList.innerHTML = '';
+
+            if (results.issues.length === 0) {
+                issuesList.innerHTML = '<div class="text-center py-4 text-green-400"><span class="text-4xl mb-2 block">✅</span><p class="font-semibold">Excellent! No grammar issues detected.</p></div>';
+            } else {
+                results.issues.forEach(issue => {
+                    const div = document.createElement('div');
+                    div.className = 'bg-gray-900/50 rounded p-3 text-sm';
+                    div.innerHTML = `
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2 py-1 rounded bg-gray-700 text-gray-300 text-xs">${issue.type}</span>
+                            <span class="text-red-400 font-mono">${issue.text}</span>
+                        </div>
+                        <p class="text-gray-400 mb-2">${issue.message}</p>
+                        <p class="text-green-400"><span class="font-semibold">Suggestion:</span> ${issue.suggestion}</p>
+                    `;
+                    issuesList.appendChild(div);
+                });
+            }
+        };
+
+        const updatePlagiarismResults = (results) => {
+            document.getElementById('plagiarismLoading').classList.add('hidden');
+            document.getElementById('plagiarismEmpty').classList.add('hidden');
+            document.getElementById('plagiarismResults').classList.remove('hidden');
+
+            document.getElementById('plagiarismScore').textContent = Math.round(results.percentage) + '%';
+            document.getElementById('plagiarismProgress').style.width = results.percentage + '%';
+            document.getElementById('plagiarismTime').textContent = results.analysisTime;
+
+            const matchesBadge = document.getElementById('plagiarismMatches');
+            matchesBadge.textContent = results.matches.length + ' MATCHES';
+            matchesBadge.className = 'px-2 py-1 rounded text-xs font-semibold ' +
+                (results.percentage > 30 ? 'bg-red-600/20 text-red-400' :
+                 results.percentage > 15 ? 'bg-yellow-600/20 text-yellow-400' :
+                 'bg-green-600/20 text-green-400');
+
+            const sourcesList = document.getElementById('plagiarismSources');
+            sourcesList.innerHTML = '';
+
+            if (results.matches.length === 0) {
+                sourcesList.innerHTML = '<div class="text-center py-4 text-green-400"><span class="text-4xl mb-2 block">✅</span><p class="font-semibold">Great! No plagiarism detected.</p></div>';
+            } else {
+                results.matches.forEach(match => {
+                    const div = document.createElement('div');
+                    div.className = 'bg-gray-900/50 rounded p-3';
+                    div.innerHTML = `
+                        <div class="flex items-start justify-between mb-2">
+                            <div class="flex-1">
+                                <h4 class="text-sm font-semibold text-white">${match.source}</h4>
+                                <a href="${match.url}" target="_blank" class="text-xs text-blue-400 hover:underline">
+                                    ${match.url}
+                                </a>
+                            </div>
+                            <span class="px-2 py-1 rounded bg-yellow-600/20 text-yellow-400 text-xs">
+                                ${Math.round(match.similarity * 100)}% match
+                            </span>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-2 italic">${match.matchedText}</p>
+                    `;
+                    sourcesList.appendChild(div);
+                });
+            }
+        };
+
+        // Main analysis function
+        let aiTimeout, grammarTimeout, plagiarismTimeout;
+
+        const analyzeText = () => {
+            const text = document.getElementById('textInput').value;
+            const charCount = text.length;
+            const wordCount = text.trim().split(/\s+/).filter(w => w.length > 0).length;
+
+            // Update counters
+            document.getElementById('charCount').textContent = charCount + ' characters';
+            document.getElementById('wordCount').textContent = wordCount + ' words';
+
+            // Show/hide input hint
+            const hint = document.getElementById('inputHint');
+            if (charCount > 0 && charCount < 50) {
+                hint.classList.remove('hidden');
+            } else {
+                hint.classList.add('hidden');
+            }
+
+            // AI Detection
+            if (charCount >= 50) {
+                clearTimeout(aiTimeout);
+                document.getElementById('aiLoading').classList.remove('hidden');
+                document.getElementById('aiResults').classList.add('hidden');
+                document.getElementById('aiEmpty').classList.add('hidden');
+                
+                aiTimeout = setTimeout(() => {
+                    const results = analyzeAI(text);
+                    updateAIResults(results);
+                }, 800);
+            } else {
+                document.getElementById('aiLoading').classList.add('hidden');
+                document.getElementById('aiResults').classList.add('hidden');
+                document.getElementById('aiEmpty').classList.remove('hidden');
+            }
+
+            // Grammar Check
+            if (charCount >= 10) {
+                clearTimeout(grammarTimeout);
+                document.getElementById('grammarLoading').classList.remove('hidden');
+                document.getElementById('grammarResults').classList.add('hidden');
+                document.getElementById('grammarEmpty').classList.add('hidden');
+                
+                grammarTimeout = setTimeout(() => {
+                    const results = checkGrammar(text);
+                    updateGrammarResults(results);
+                }, 600);
+            } else {
+                document.getElementById('grammarLoading').classList.add('hidden');
+                document.getElementById('grammarResults').classList.add('hidden');
+                document.getElementById('grammarEmpty').classList.remove('hidden');
+            }
+
+            // Plagiarism Check
+            if (charCount >= 100) {
+                clearTimeout(plagiarismTimeout);
+                document.getElementById('plagiarismLoading').classList.remove('hidden');
+                document.getElementById('plagiarismResults').classList.add('hidden');
+                document.getElementById('plagiarismEmpty').classList.add('hidden');
+                
+                plagiarismTimeout = setTimeout(() => {
+                    const results = checkPlagiarism(text);
+                    updatePlagiarismResults(results);
+                }, 1000);
+            } else {
+                document.getElementById('plagiarismLoading').classList.add('hidden');
+                document.getElementById('plagiarismResults').classList.add('hidden');
+                document.getElementById('plagiarismEmpty').classList.remove('hidden');
+            }
+        };
+
+        // Event listener
+        document.getElementById('textInput').addEventListener('input', analyzeText);
+
+        // Add some sample text on load
+        window.addEventListener('load', () => {
+            const sampleText = `Artificial intelligence and machine learning are revolutionizing how we approach complex problems. 
+            
+However, your the best example of how technology can augment human capabilities. 
+These algorithms require large datasets for training and optimization.
+
+Furthermore, data science combines statistics, programming, and domain expertise to extract meaningful insights from raw information. 
+
+Climate change poses significant challenges to global ecosystems and requires immediate attention. 
+
+Additionally, automation technologies continue to reshape modern workplace environments.`;
+            
+            document.getElementById('textInput').value = sampleText;
+            analyzeText();
+        });
+    </script>
+</body>
+</html>

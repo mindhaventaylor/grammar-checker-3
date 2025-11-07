@@ -1,0 +1,84 @@
+{
+  "rules": [
+    {
+      "id": "double_space",
+      "pattern": "  +",
+      "type": "spacing",
+      "message": "Extra space detected",
+      "suggestion": "Remove extra spaces"
+    },
+    {
+      "id": "comma_splice",
+      "pattern": ", (however|therefore|moreover|furthermore|nevertheless)",
+      "type": "punctuation",
+      "message": "Possible comma splice",
+      "suggestion": "Use a semicolon or period before transitional words"
+    },
+    {
+      "id": "its_vs_its",
+      "pattern": "\\b(its|it's)\\b",
+      "type": "grammar",
+      "message": "Check usage of 'its' vs 'it's'",
+      "suggestion": "'its' = possessive, 'it's' = it is"
+    },
+    {
+      "id": "their_there_theyre",
+      "pattern": "\\b(their|there|they're)\\b",
+      "type": "grammar",
+      "message": "Verify correct usage",
+      "suggestion": "their=possessive, there=location, they're=they are"
+    },
+    {
+      "id": "sentence_start_lowercase",
+      "pattern": "\\. [a-z]",
+      "type": "capitalization",
+      "message": "Sentence should start with capital letter",
+      "suggestion": "Capitalize the first letter"
+    },
+    {
+      "id": "double_period",
+      "pattern": "\\.\\.",
+      "type": "punctuation",
+      "message": "Double period detected",
+      "suggestion": "Use single period or ellipsis (...)"
+    },
+    {
+      "id": "missing_space_after_punctuation",
+      "pattern": "[.!?,][a-zA-Z]",
+      "type": "spacing",
+      "message": "Missing space after punctuation",
+      "suggestion": "Add space after punctuation marks"
+    },
+    {
+      "id": "your_vs_youre",
+      "pattern": "\\b(your|you're)\\b",
+      "type": "grammar",
+      "message": "Check 'your' vs 'you're'",
+      "suggestion": "your=possessive, you're=you are"
+    },
+    {
+      "id": "affect_effect",
+      "pattern": "\\b(affect|effect)\\b",
+      "type": "word_choice",
+      "message": "Verify 'affect' vs 'effect' usage",
+      "suggestion": "affect=verb (to influence), effect=noun (result)"
+    },
+    {
+      "id": "than_vs_then",
+      "pattern": "\\b(than|then)\\b",
+      "type": "grammar",
+      "message": "Check 'than' vs 'then'",
+      "suggestion": "than=comparison, then=time/sequence"
+    }
+  ],
+  "commonMisspellings": {
+    "recieve": "receive",
+    "definately": "definitely",
+    "occured": "occurred",
+    "seperatate": "separate",
+    "accomodate": "accommodate",
+    "mispell": "misspell",
+    "untill": "until",
+    "truely": "truly"
+  }
+}
